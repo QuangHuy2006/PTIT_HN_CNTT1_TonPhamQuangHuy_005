@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<div class="form-group">
+    <form th:action="${isEdit} ? @{/transport/vehicles/update} : @{/transport/vehicles/save}" method="post" th:object="${vehicle}">
+
+        <label for="">License Plate</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{license_plate}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <label for="">Driver Name</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{driver_name}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <label for="">Manufacture Year</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{manufacture_year}" th:disabled="${preview}">
+        <small class="form-text text-muted" th:text="${preview}"></small>
+        <label for="">Join Date</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{join_date}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <label for="">Vehicle Image</label>
+        <input type="file"
+               class="form-control" placeholder="..." th:field="*{vehicle_image}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <label for="">Category</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{category}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <label for="">isActive</label>
+        <input type="text"
+               class="form-control" placeholder="..." th:field="*{is_active}" th:disabled="${preview}">
+        <small class="form-text text-muted"></small>
+        <button type="submit" class="btn btn-primary" th:disabled="${preview}">Submit</button>
+    </form>
+</div>
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+        crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+        crossorigin="anonymous"></script>
+</body>
+</html>
